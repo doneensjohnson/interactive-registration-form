@@ -13,6 +13,12 @@ const passwordError = document.getElementById("passwordError");
 const confirmPasswordInput = document.getElementById("confirmPassword");
 const confirmPasswordError = document.getElementById("confirmPasswordError");
 
+// Check Local Storage for Username
+const savedUsername = localStorage.getItem("username");
+if (savedUsername) {
+  usernameInput.value = savedUsername;
+}
+
 // True/False Function for Username
 function trueUsername() {
     const value=usernameInput.value.trim();
@@ -70,3 +76,27 @@ function trueConfirmPassword() {
     return true;
 }
 confirmPasswordInput.addEventListener("input", trueConfirmPassword);
+
+// Submit the Form
+form.addEventListener("submit", function (event){
+    const validUsername = trueUsername();
+    const validEmail = trueEmail();
+    const validPassword = truePassword();
+    const validConfirmPassword = trueConfirmPassword();
+
+    if (validUsername && validEmail && validPassword && validConfirmPassword) {
+        localStorage.setItem("username", usernameInput.value.trim());
+        alert("You have successfully registered your account. Your username will be saved for login.");
+        form.requestFullscreen();
+        } else{
+            if (!validUsername){
+                usernameInput.focus();
+            } else if (!validEmail){
+                emailInput.focus();
+            } else if (!validPassword){
+                passwordInput.focus();
+            } else if (!validConfirmPassword){
+                confirmPasswordInput.focus();
+            }
+    }
+});
